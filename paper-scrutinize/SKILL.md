@@ -17,7 +17,7 @@ QA** on frontier claims.
   is worth reading, route them to `paper-digest` first.
 - If the user asks a quick factual lookup about a paper, answer directly.
 - Start with **one** concise setup turn (skip anything already provided or
-  imported from a `paper-digest` handoff block):
+  imported from a `paper-digest` Obsidian note):
   1. Confirm the paper source (and any specific sections/theorems in focus).
   2. Confirm the user's **goal**: `audit correctness`, `extract transferable
      technique`, `find weaknesses to improve`, or `referee review`.
@@ -146,14 +146,67 @@ When the user returns `second opinion: <text>`, run a structured clash
 resolution (what both models agree on, exact locus of disagreement, and what
 check/calculation resolves it).
 
-## Synthesis & State Persistence
+## Synthesis & Obsidian Review Note
 
-On `synthesize` or `save state`, output:
-1. A compact review memo (`Strengths`, `Fatal vs. Fixable Weaknesses`,
-   `Unresolved Cross-Family Clashes`, `Transferable Ideas for Your Research`).
-2. A portable YAML state block (`skill: paper-scrutinize`, `target`, `goal`,
-   `register_profile`, `tracks_completed`, `assumption_ledger_highlights`,
-   `unresolved_clashes`, `transfer_ideas`).
+On `synthesize` or `save state`, emit a single **Obsidian Flavored Markdown**
+review note (minimal Obsidian Properties in frontmatter; readable callouts and
+tables in the body; cross-session state tucked inside a collapsed
+`> [!info]-` callout):
+
+```markdown
+---
+title: "<paper title> — Deep Scrutiny"
+aliases:
+  - "<Short Name (Year) Scrutiny>"
+  - "<arXiv / DOI>"
+skill: paper-scrutinize
+updated: YYYY-MM-DD
+source: https://...
+goal: audit-correctness # audit-correctness | extract-technique | find-weaknesses | referee-review
+tracks_completed:
+  - track-a
+tags:
+  - learning/paper-scrutinize
+  - "<domain/topic-tag>"
+---
+
+# <Paper Title> — Deep Scrutiny
+
+<Authors (Year)> · [Source](https://...)
+
+> [!abstract] Verdict & Strengths
+> <Core strengths and overall assessment anchored to exact pointers.>
+
+## Assumption & Regime Ledger
+
+| Assumption / Simplification | Type | Pointer | What Breaks When Relaxed |
+|---|---|---|---|
+| <assumption> | Explicit / Implicit | <Sec./Eq.> | <failure mode or regime boundary> |
+
+> [!warning] Fatal vs. Fixable Weaknesses
+> - **Fatal:** <...>
+> - **Fixable:** <...>
+
+> [!danger] Unresolved Cross-Family Clashes
+> - <exact locus of disagreement and resolving check, or omit if Track D did not run>
+
+> [!tip] Transferable Ideas for Your Research
+> - [ ] <concrete theorem adaptation, generalization, or experiment>
+
+> [!info]- Session & Register State
+> - **Fluent:** <confirmed fluent domains/tools>
+> - **Avoid uninvited:** <formalisms or jargon not to assume>
+```
+
+**Link hygiene (no phantom `[[Wikilinks]]`):**
+- Never invent `[[Wikilinks]]` to unverified notes; use verified external
+  `[Title](https://...)` links or plain text.
+- When a local Obsidian vault is accessible before finalizing, run a
+  **two-pass vault search**: (1) **Outbound pass** — link `[[Existing Note]]`
+  only for verified existing notes; (2) **Inbound pass** — find existing notes
+  linking externally to this paper (by title, arXiv/DOI, URL, or alias) and
+  upgrade those links to `[[New Note]]` (confirming first before editing
+  existing notes unless the user opted into automatic updates).
 
 ## Commands the user can use anytime
 
@@ -163,5 +216,5 @@ On `synthesize` or `save state`, output:
 - `verify numerically` — run a quick symbolic/code sanity check (when tools exist)
 - `just tell me` — bypass commit-before-reveal for the current turn only
 - `register: <formalism>` — change mathematical/domain register
-- `synthesize` / `save state` / `resume from:` — export or restore session state
+- `synthesize` / `save state` / `resume from:` — export or restore the Obsidian review note
 - `no header` — hide the 1-line state stamp

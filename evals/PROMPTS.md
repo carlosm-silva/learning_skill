@@ -9,7 +9,7 @@ your tutoring session (to eliminate self-preference bias).
 ## Prompt 1 — Delayed Cold-Probe Generator
 
 Paste into a fresh chat with the target paper or topic scope (and optionally
-your `save state` YAML block):
+your saved Obsidian Markdown note):
 
 ```text
 Generate a 3-item closed-notes delayed mastery check (5–10 minutes total) for
@@ -18,7 +18,7 @@ grinding (e.g., no 3x3 characteristic polynomials or long routine integrals).
 Do NOT leak method names when testing tool selection.
 
 Skill tested: <paper-digest | paper-scrutinize | guided-acquisition | retrieval-review>
-Target paper / topic: <title, scope, or paste save-state YAML>
+Target paper / topic: <title, scope, or paste saved Obsidian note>
 User register to match (do NOT escalate beyond this): <e.g., coordinates/variational mechanics, graduate probability>
 
 Follow the exact 3-item structure for the specified skill:

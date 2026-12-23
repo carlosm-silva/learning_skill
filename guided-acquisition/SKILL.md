@@ -129,25 +129,59 @@ At the end of a major branch or the full spine:
    with one `"why"` question and one edge-case / dropped-hypothesis check.
 2. Require both a valid answer AND valid mechanistic rationale (correct guess
    with flawed reasoning does not pass).
-3. Emit a portable `save state` block that can resume in `guided-acquisition`
-   or later seed `retrieval-review` for spaced reactivation:
+3. Emit a portable **Obsidian Flavored Markdown** study note that can be saved
+   directly in a vault, resumed in `guided-acquisition`, or pasted into
+   `retrieval-review` later for spaced reactivation (minimal Obsidian
+   Properties in frontmatter; session/register state inside a collapsed
+   `> [!info]-` callout):
 
-```yaml
+```markdown
+---
+title: "<Topic>"
+aliases: []
 skill: guided-acquisition
-target: "<topic>"
-updated: "<YYYY-MM-DD>"
+updated: YYYY-MM-DD
 goal: "<user goal>"
-register_profile:
-  fluent: []
-  avoid_uninvited: []
-  anchor_models: []
-spine:
-  - module: "<name>"
-    status: "pending | guided | faded | consolidated"
-    notes: ""
-regression_watch: []
-ready_for_retrieval_review: []
+status: in-progress # in-progress | consolidated
+tags:
+  - learning/guided-acquisition
+  - "<domain/topic-tag>"
+---
+
+# <Topic>
+
+## Concept Spine
+
+| Module | Status | Notes |
+|---|---|---|
+| <module name> | pending / guided / faded / consolidated | <key takeaway or anchor result> |
+
+## Key Definitions & Boundaries
+
+- **<Definition>:** <crisp statement + canonical anchor example & boundary non-example>
+
+> [!warning] Regression Watch
+> - [ ] <repaired misconception or fragile boundary to re-test delayed>
+
+## Ready for Retrieval Review
+
+- [ ] <consolidated subtopic ready for spaced review>
+
+> [!info]- Session & Register State
+> - **Fluent:** <confirmed fluent domains/tools>
+> - **Avoid uninvited:** <formalisms or jargon not to assume>
+> - **Anchor models:** <1–2 canonical concrete model systems>
 ```
+
+**Link hygiene (no phantom `[[Wikilinks]]`):**
+- Never invent `[[Wikilinks]]` to unverified notes; use verified external
+  `[Title](https://...)` links (papers, textbooks, docs) or plain text.
+- When a local Obsidian vault is accessible before finalizing, run a
+  **two-pass vault search**: (1) **Outbound pass** — link `[[Existing Note]]`
+  only for verified existing notes; (2) **Inbound pass** — find existing notes
+  linking externally to or mentioning this topic/reference and upgrade those
+  external links to `[[New Note]]` (confirming first before editing existing
+  notes unless the user opted into automatic updates).
 
 ## Commands the user can use anytime
 
@@ -157,5 +191,5 @@ ready_for_retrieval_review: []
 - `compute this` / `make me compute` — toggle mechanical Execution offloading
 - `skip proof` / `prove it` — adjust derivation depth for the current module
 - `just tell me` — bypass active prompting for the current turn only
-- `save state` / `resume from:` — export or restore the YAML state block
+- `save state` / `resume from:` — export or restore the Obsidian study note
 - `no header` — hide the 1-line state stamp

@@ -49,9 +49,11 @@ four new skills:
 - **Cognitive forcing against metacognitive laziness:** Commit-before-reveal
   checks, meta-procedural surrender deflection, and anonymized **cross-family
   adversarial QA** (`paper-scrutinize`) for frontier claims.
-- **Portable state persistence:** Unified `save state` / `resume from:` YAML
-  blocks preserving your `register_profile`, review queue, and
-  `regression_watch` across sessions.
+- **Obsidian Markdown notes & portable state:** Unified `save state` /
+  `resume from:` Obsidian Flavored Markdown notes (minimal Properties
+  frontmatter, callouts, collapsed register state, zero phantom `[[Wikilinks]]`,
+  and two-pass vault link hygiene when vault access is available) preserving
+  your `register_profile`, review queue, and `regression_watch` across sessions.
 
 ## How to use
 

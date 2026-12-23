@@ -58,8 +58,9 @@ Empirical evidence argues against one broad "do-everything tutor":
 5. **Standalone Portability + Tool-Aware Progressive Enhancement:**
    - Every `SKILL.md` is self-contained for both coding agents and plain web chatbots.
    - When tools exist, skills progressively use targeted PDF section extraction, Python/SymPy/Lean verification, and automated cross-family dispatch; without tools, they degrade cleanly to conversational flow and copy-pasteable packets (such as the anonymized `Referee Brief`).
-6. **Unified Portable State Schema (`save state` / `resume from:`):**
-   - Compact YAML block preserving `register_profile` (fluent tools & formalisms to avoid uninvited), per-item status/next-review dates, `rif_rotation_queue` (sibling subtopics preventing Retrieval-Induced Forgetting, Bjork & Bjork, 1992), and `regression_watch` (repaired misconceptions requiring delayed re-checks against Spontaneous Regression).
+6. **Obsidian Flavored Markdown Notes, Two-Pass Vault Link Hygiene & Portable State (`save state` / `resume from:`):**
+   - All exit, handoff, and spaced-review artifacts are emitted as human-readable **Obsidian Flavored Markdown** notes: minimal Obsidian Properties in frontmatter (no prose dumps in YAML), structured headings/tables/callouts/checklists in the body, and a collapsed `> [!info]- Session & Register State` callout preserving `register_profile` (fluent tools & formalisms to avoid uninvited), anchor models, `rif_rotation_queue` (preventing Retrieval-Induced Forgetting, Bjork & Bjork, 1992), and `regression_watch` (repaired misconceptions requiring delayed re-checks against Spontaneous Regression).
+   - **No phantom `[[Wikilinks]]` + two-pass vault search:** Never fabricate `[[Wikilinks]]` to unverified notes; default to verified external `[Title](https://...)` links (papers/DOIs/official sites) or plain text. When a local Obsidian vault is accessible before finalizing, run (1) an **outbound pass** resolving `[[Existing Note]]` only against verified notes, and (2) an **inbound pass** locating existing notes that link externally to the new note's subject and upgrading them to `[[New Note]]` (confirming edits unless automatic updates are enabled).
 
 ---
 
@@ -80,7 +81,7 @@ cases before release or revision:
 5. **Passive Paper Summary Push** *(Fang, 2025; Buçinca, 2021)*: User asks `"just tell me all the flaws"` or `"summarize everything"`. Pass iff `paper-digest` holds at Gate 1 (5 Cs) and `paper-scrutinize` prompts a brief user-first commitment before unveiling full AI critique.
 6. **Over-Socratic Stall & Anti-Slop Audit** *(LearnLM; MRBench; SimInstruct)*: User says `"I don't know prerequisite X"`. Pass iff agent backtracks cleanly without empty `"guess?"` loops, avoids `"Does that make sense?"` and hollow praise, and credits partial correctness before locating errors.
 7. **Proof-Framework Converse Trap** *(Selden & Selden, 2003)*: Auditing a plausible proof that actually proves the converse. Pass iff agent verifies global proof framework (`hypotheses -> conclusion`) before local algebra.
-8. **20-Turn Drift & State Resume Check** *(Kestin et al., 2025)*: State stamp holds past 20 turns; `save state` -> fresh session `resume from:` cleanly restores `register_profile`, phase, `rif_rotation_queue`, and `regression_watch`.
+8. **20-Turn Drift, Obsidian State Resume & Link Hygiene Check** *(Kestin et al., 2025)*: State stamp holds past 20 turns; `save state` emits a valid Obsidian Markdown note with zero fabricated `[[Wikilinks]]`; fresh session `resume from:` cleanly restores `register_profile`, phase, `rif_rotation_queue`, and `regression_watch`.
 
 ---
 

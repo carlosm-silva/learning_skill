@@ -99,36 +99,78 @@ After the user responds (or says `skip`):
   > prerequisites to study first) · `scrutinize` (emit handoff state for
   > `paper-scrutinize`) · or drill into one specific figure/section.
 
-## Exit & Handoff Artifact
+## Exit & Obsidian Reading Note
 
-On `done`, `defer`, `scrutinize`, or `save state`, emit a compact YAML block
-that can be archived as a reading note or pasted directly into
-`paper-scrutinize` (or resumed later in `paper-digest`):
+On `done`, `defer`, `scrutinize`, or `save state`, emit a clean **Obsidian
+Flavored Markdown** note that can be saved straight into an Obsidian vault,
+pasted directly into `paper-scrutinize`, or restored later via `resume from:`.
+Keep YAML frontmatter strictly minimal (Obsidian Properties only—no prose
+paragraphs in frontmatter), and tuck cross-skill session state into a
+collapsed `> [!info]-` callout:
 
-```yaml
+```markdown
+---
+title: "<paper title>"
+aliases:
+  - "<Short Name (Year)>"
+  - "<arXiv / DOI>"
 skill: paper-digest
-target: "<title / citation / file path>"
-updated: "<YYYY-MM-DD>"
-lens: "<user's research goal or general triage>"
+updated: YYYY-MM-DD
+source: https://...
 pass_completed: 1 # or 2
-register_profile:
-  fluent: []
-  avoid_uninvited: []
-five_cs:
-  category: ""
-  core_delta: ""
-  headline_assumptions: []
-  prerequisites: []
-open_questions: []
-caveats_flagged: []
-decision: "stop | defer | escalate-to-scrutinize"
+decision: stop # stop | defer | escalate-to-scrutinize
+tags:
+  - learning/paper-digest
+  - "<domain/topic-tag>"
+---
+
+# <Paper Title>
+
+<Authors (Year)> · [Source](https://...) · Lens: *<user's goal or general triage>*
+
+> [!abstract] Core Claim & Delta
+> <1–2 crisp sentences with section/theorem/result pointers.>
+
+## 5 Cs Overview
+
+- **Category:** <paper type>
+- **Context:** <exact lineage or problem gap>
+- **Headline Assumptions:**
+  - <assumption 1 (Sec./App. pointer)>
+- **Prerequisites:** <machinery or concepts needed>
+
+> [!warning] Caveats & Blind Spots
+> - **<Label> (<pointer>):** <concise caveat>
+
+## Open Questions
+
+- [ ] <open question or deferred prerequisite>
+
+> [!info]- Session & Register State
+> - **Fluent:** <confirmed fluent domains/tools>
+> - **Avoid uninvited:** <formalisms or jargon not to assume>
 ```
+
+**Link hygiene (no phantom `[[Wikilinks]]`):**
+- Never invent `[[Wikilinks]]` to notes that have not been verified to exist.
+  Link unverified papers, tools, or external references with standard Markdown
+  links (`[Title](https://...)`) or leave concepts as plain text.
+- If a local Obsidian vault/notes directory is accessible before finalizing
+  the note, run a **two-pass vault search**:
+  1. **Outbound pass:** Search existing vault notes for referenced papers,
+     tools, or prerequisites; use `[[Existing Note]]` *only* where a real note
+     exists, keeping everything else as a verified external link or plain text.
+  2. **Inbound pass:** Search existing vault notes for external URLs or
+     mentions of the paper being digested (title, arXiv/DOI, URL, or alias)
+     and upgrade those external links to `[[New Note]]` (list matches for
+     confirmation before modifying existing notes unless the user opted into
+     automatic edits).
 
 ## Commands the user can use anytime
 
 - `pass 2` — advance from Pass 1 to Pass 2
 - `skip` — reveal held-back caveats without guessing first
-- `scrutinize` / `handoff` — emit the handoff block for `paper-scrutinize`
+- `scrutinize` / `handoff` — emit the Obsidian note formatted for `paper-scrutinize`
 - `register: <formalism>` — adjust mathematical/domain notation level
-- `save state` / `resume from:` — export or restore the YAML state block
+- `save state` / `resume from:` — export or restore the Obsidian Markdown note
 - `no header` — hide the 1-line state stamp

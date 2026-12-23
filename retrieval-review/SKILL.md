@@ -61,9 +61,9 @@ mechanical algebraic grinding.
 
 ## Phase 0 — Rapid Spiky Triage (Zero Teaching)
 
-If the user provides a `resume from:` block, restore `register_profile`,
-prioritize due items, `regression_watch`, and `rif_rotation_queue`, and jump
-straight to Phase 1.
+If the user provides a `resume from:` Obsidian note, restore
+`register_profile`, prioritize due items, `regression_watch`, and
+`rif_rotation_queue`, and jump straight to Phase 1.
 
 Otherwise:
 1. Confirm topic scope + preferred register in 1 line (skip if already clear).
@@ -127,26 +127,52 @@ Before ending a session:
 1. Run one final **varied-context callback** on every `regression_watch` item
    repaired earlier in the session (never count immediate post-explanation
    accuracy as reactivated).
-2. Emit a compact, portable YAML `save state` block with suggested review
-   spacing (`+2d` Genuine-Gap / regression_watch, `+7d` Boundary-Crack,
-   `+21d` Rusty-Intact):
+2. Emit a portable **Obsidian Flavored Markdown** spaced-review note with
+   suggested review spacing (`+2d` Genuine-Gap / regression_watch, `+7d`
+   Boundary-Crack, `+21d` Rusty-Intact), keeping YAML frontmatter strictly
+   minimal and tucking register state into a collapsed `> [!info]-` callout:
 
-```yaml
+```markdown
+---
+title: "<Topic> — Retrieval Review"
+aliases: []
 skill: retrieval-review
-target: "<topic>"
-updated: "<YYYY-MM-DD>"
-register_profile:
-  fluent: []
-  avoid_uninvited: []
-items:
-  - name: "<subtopic>"
-    bucket: "rusty-intact | boundary-crack | genuine-gap | reactivated"
-    last_checked: "<YYYY-MM-DD>"
-    next_review: "<YYYY-MM-DD>"
-    notes: ""
-rif_rotation_queue: []
-regression_watch: []
+updated: YYYY-MM-DD
+next_review: YYYY-MM-DD
+tags:
+  - learning/retrieval-review
+  - "<domain/topic-tag>"
+---
+
+# <Topic> — Retrieval Review
+
+## Mastery & Spacing Map
+
+| Subtopic | Bucket | Last Checked | Next Review | Notes |
+|---|---|---|---|---|
+| <subtopic> | rusty-intact / boundary-crack / genuine-gap / reactivated | YYYY-MM-DD | YYYY-MM-DD | <exact crack or cue> |
+
+> [!warning] Regression Watch
+> - [ ] <repaired misconception or boundary condition to re-test in fresh context>
+
+## Anti-RIF Sibling Queue
+
+- [ ] <unpracticed sibling subtopic to rotate next>
+
+> [!info]- Session & Register State
+> - **Fluent:** <confirmed fluent domains/tools>
+> - **Avoid uninvited:** <formalisms or jargon not to assume>
 ```
+
+**Link hygiene (no phantom `[[Wikilinks]]`):**
+- Never invent `[[Wikilinks]]` to unverified notes; use verified external
+  `[Title](https://...)` links or plain text.
+- When a local Obsidian vault is accessible before finalizing, run a
+  **two-pass vault search**: (1) **Outbound pass** — link `[[Existing Note]]`
+  only for verified existing notes; (2) **Inbound pass** — find existing notes
+  linking externally to or mentioning this topic/reference and upgrade those
+  external links to `[[New Note]]` (confirming first before editing existing
+  notes unless the user opted into automatic updates).
 
 ## Commands the user can use anytime
 
@@ -157,5 +183,5 @@ regression_watch: []
 - `compute this` / `make me compute` — toggle mechanical Execution offloading
 - `hint` — get one minimal structural cue
 - `just tell me` — reveal the current answer and schedule a delayed callback
-- `save state` / `resume from:` — export or restore the YAML spaced-review block
+- `save state` / `resume from:` — export or restore the Obsidian spaced-review note
 - `no header` — hide the 1-line state stamp
